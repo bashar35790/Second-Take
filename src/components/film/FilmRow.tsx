@@ -1,0 +1,59 @@
+import Image from "next/image";
+import Link from "next/link";
+
+import { StarRating } from "@/components/ui/StarRating";
+import { formatFilmMeta } from "@/lib/utils";
+import { urlFor } from "@/sanity/image";
+import type { FilmSummary } from "@/types/cms";
+
+interface FilmRowProps {
+  film: FilmSummary;
+}
+
+export function FilmRow({ film }: FilmRowProps) {
+  const thumbnailUrl = film.stillImage
+    ? urlFor(film.stillImage).width(192).height(116).fit("crop").url()
+    : null;
+  const thumbnailAlt = film.stillImage?.alt || `${film.title} film still`;
+
+  return (
+    <Link
+      href={`/films/${film.slug}`}
+      className="group flex items-center justify-between gap-4 border-b border-hairline py-4 transition-colors hover:bg-[#f2ede4]/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent md:py-5"
+    >
+      <div className="flex min-w-0 items-center gap-4 md:gap-5">
+        <div className="h-11.5 w-19 shrink-0 overflow-hidden rounded-xs bg-surface sm:h-14.5 sm:w-24">
+          {thumbnailUrl ? (
+            <Image
+              src={thumbnailUrl}
+              alt={thumbnailAlt}
+              width={192}
+              height={116}
+              sizes="(max-width: 639px) 76px, 96px"
+              className="h-full w-full object-cover"
+            />
+          ) : (
+            <div className="h-full w-full border border-hairline bg-surface" />
+          )}
+        </div>
+
+        <div className="min-w-0">
+          <h3 className="font-serif text-[22px] leading-[1.15] text-primary transition-colors group-hover:text-accent md:text-[24px]">
+            {film.title}
+          </h3>
+          <p className="mt-1 font-sans text-[13px] text-secondary">
+            {formatFilmMeta(film.releaseYear, film.genre.name)}
+          </p>
+        </div>
+      </div>
+
+      <div className="shrink-0">
+        {film.averageRating !== null ? (
+          <StarRating rating={film.averageRating} size="sm" />
+        ) : (
+          <span className="font-sans text-[13px] text-secondary">Unrated</span>
+        )}
+      </div>
+    </Link>
+  );
+}
