@@ -1,6 +1,7 @@
-import { FilmRow } from "@/components/film/FilmRow";
+import { Suspense } from "react";
+
+import { FilmDiscoveryClient } from "@/components/film/FilmDiscoveryClient";
 import { Container } from "@/components/layout/Container";
-import { filterAndSortFilms } from "@/lib/filters";
 import { getAllFilmsForDiscovery } from "@/sanity/queries";
 import type { FilmDiscoveryBlockData } from "@/types/cms";
 
@@ -8,39 +9,44 @@ interface FilmDiscoveryBlockProps {
   block: FilmDiscoveryBlockData;
 }
 
-export async function FilmDiscoveryBlock({ block }: FilmDiscoveryBlockProps) {
-  const headingId = `discover-heading-${block._key}`;
-  const allFilms = await getAllFilmsForDiscovery();
-  const sortedFilms = filterAndSortFilms(allFilms, {
-    genre: "all",
-    year: "all",
-    sort: block.defaultSort,
-  });
-
+function FilmDiscoveryFallback() {
   return (
-    <section aria-labelledby={headingId} className="pb-16 md:pb-24">
+    <section aria-hidden="true" className="pb-16 md:pb-24">
       <Container>
         <div className="border-t border-hairline pt-10 md:pt-12">
-          <h2
-            id={headingId}
-            className="font-serif text-[32px] leading-[1.1] tracking-[-0.01em] text-primary md:text-[36px]"
-          >
-            {block.heading || "Discover films"}
-          </h2>
-
-          {sortedFilms.length > 0 ? (
-            <div className="mt-8">
-              {sortedFilms.map((film) => (
-                <FilmRow key={film._id} film={film} />
-              ))}
+          <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+            <div className="h-9 w-48 animate-pulse rounded bg-[#eae5dc]" />
+            <div className="grid grid-cols-1 gap-3 sm:min-w-105 sm:grid-cols-3 sm:gap-4">
+              <div className="h-16 w-full animate-pulse rounded bg-[#eae5dc]" />
+              <div className="h-16 w-full animate-pulse rounded bg-[#eae5dc]" />
+              <div className="h-16 w-full animate-pulse rounded bg-[#eae5dc]" />
             </div>
-          ) : (
-            <p className="mt-8 py-8 font-sans text-sm text-secondary">
-              No films available yet.
-            </p>
-          )}
+          </div>
+
+          <div className="mt-8 space-y-4">
+            <div className="h-20 w-full animate-pulse rounded bg-[#eae5dc]" />
+            <div className="h-20 w-full animate-pulse rounded bg-[#eae5dc]" />
+            <div className="h-20 w-full animate-pulse rounded bg-[#eae5dc]" />
+          </div>
         </div>
       </Container>
     </section>
+  );
+}
+
+export async function FilmDiscoveryBlock({ block }: FilmDiscoveryBlockProps) {
+  const films = await getAllFilmsForDiscovery();
+
+  return (
+    <Suspense fallback={<FilmDiscoveryFallback />}>
+      <FilmDiscoveryClient
+        films={films}
+        heading={block.heading}
+        showGenreFilter={block.showGenreFilter}
+        showYearFilter={block.showYearFilter}
+        showSortControl={block.showSortControl}
+        defaultSort={block.defaultSort}
+      />
+    </Suspense>
   );
 }
