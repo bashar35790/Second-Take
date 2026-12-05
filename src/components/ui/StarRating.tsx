@@ -10,8 +10,8 @@ const STAR_PATH =
   "M12 2.25l2.95 5.98 6.6.96-4.77 4.65 1.13 6.57L12 17.31l-5.91 3.1 1.13-6.57L2.45 9.19l6.6-.96L12 2.25z";
 
 const SIZE_CLASSES: Record<NonNullable<StarRatingProps["size"]>, string> = {
-  sm: "h-3.5 w-3.5",
-  md: "h-4 w-4",
+  sm: "h-4 w-4",
+  md: "h-[18px] w-[18px]",
 };
 
 function normalizeRating(value: number): number {

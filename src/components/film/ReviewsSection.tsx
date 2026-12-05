@@ -18,14 +18,14 @@ export function ReviewsSection({ film }: ReviewsSectionProps) {
           <div className="px-4 pt-5 sm:px-5 sm:pt-6 md:px-8 md:pt-8">
             <h2
               id="reviews-heading"
-              className="font-serif text-[26px] leading-[1.15] text-primary sm:text-[28px] md:text-[32px]"
+              className="font-serif text-[26px] leading-[1.15] text-primary sm:text-[30px] md:text-[34px]"
             >
               Reviews
             </h2>
             <div className="mt-3.5 h-px w-full bg-hairline sm:mt-4" />
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-[200px_1fr] lg:grid-cols-[220px_1fr]">
+          <div className="grid grid-cols-1 md:grid-cols-[240px_1fr] lg:grid-cols-[280px_1fr]">
             <div className="border-b border-hairline px-4 py-5 sm:px-5 sm:py-6 md:border-r md:border-b-0 md:px-8 md:py-8">
               {film.averageRating !== null ? (
                 <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 md:block">

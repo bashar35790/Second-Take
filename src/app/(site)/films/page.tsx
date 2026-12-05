@@ -8,7 +8,7 @@ import { getPageBySlug } from "@/sanity/queries";
 import type { FilmDiscoveryBlockData } from "@/types/cms";
 
 export const metadata: Metadata = {
-  title: "Films — Second Take",
+  title: "Films - Second Take",
   description:
     "Browse the Second Take film directory. Filter by genre and release year, sort by rating, and read in-depth editor reviews.",
 };
@@ -51,11 +51,16 @@ function FilmsFallback() {
 async function FilmsPageContent() {
   const page = await getPageBySlug("films");
 
-  if (page && page.blocks.length > 0) {
-    return <PageBuilder blocks={page.blocks} />;
-  }
-
-  return <FilmDiscoveryBlock block={DEFAULT_DISCOVERY_BLOCK} />;
+  return (
+    <>
+      <h1 className="sr-only">Films</h1>
+      {page && page.blocks.length > 0 ? (
+        <PageBuilder blocks={page.blocks} />
+      ) : (
+        <FilmDiscoveryBlock block={DEFAULT_DISCOVERY_BLOCK} />
+      )}
+    </>
+  );
 }
 
 export default function FilmsPage() {

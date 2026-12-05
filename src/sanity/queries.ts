@@ -1,3 +1,5 @@
+import { cache } from "react";
+
 import { isSortOption } from "@/lib/filters";
 import {
   calculateFilmAggregate,
@@ -279,7 +281,7 @@ function toPageBlock(raw: RawPageBlock): PageBlock | null {
   return null;
 }
 
-export async function getSiteSettings(): Promise<SiteSettings> {
+export const getSiteSettings = cache(async (): Promise<SiteSettings> => {
   const raw = await sanityFetch<RawSiteSettings | null>({
     query: SITE_SETTINGS_QUERY,
     tags: ["siteSettings"],
@@ -297,57 +299,59 @@ export async function getSiteSettings(): Promise<SiteSettings> {
         : DEFAULT_SITE_SETTINGS.navItems,
     defaultDescription: raw.defaultDescription ?? undefined,
   };
-}
+});
 
-export async function getPageBySlug(
-  slug: string
-): Promise<PageDocument | null> {
-  const raw = await sanityFetch<RawPage | null>({
-    query: PAGE_BY_SLUG_QUERY,
-    params: { slug },
-    tags: ["page", "film", "review"],
-  });
+export const getPageBySlug = cache(
+  async (slug: string): Promise<PageDocument | null> => {
+    const raw = await sanityFetch<RawPage | null>({
+      query: PAGE_BY_SLUG_QUERY,
+      params: { slug },
+      tags: ["page", "film", "review"],
+    });
 
-  if (!raw) {
-    return null;
+    if (!raw) {
+      return null;
+    }
+
+    const blocks = raw.blocks
+      .map(toPageBlock)
+      .filter((block): block is PageBlock => block !== null);
+
+    return {
+      _id: raw._id,
+      title: raw.title,
+      slug: raw.slug,
+      blocks,
+    };
   }
+);
 
-  const blocks = raw.blocks
-    .map(toPageBlock)
-    .filter((block): block is PageBlock => block !== null);
+export const getAllFilmsForDiscovery = cache(
+  async (): Promise<FilmSummary[]> => {
+    const raw = await sanityFetch<RawFilmSummary[]>({
+      query: ALL_FILMS_DISCOVERY_QUERY,
+      tags: ["film", "review", "genre"],
+    });
 
-  return {
-    _id: raw._id,
-    title: raw.title,
-    slug: raw.slug,
-    blocks,
-  };
-}
-
-export async function getAllFilmsForDiscovery(): Promise<FilmSummary[]> {
-  const raw = await sanityFetch<RawFilmSummary[]>({
-    query: ALL_FILMS_DISCOVERY_QUERY,
-    tags: ["film", "review", "genre"],
-  });
-
-  return raw.map(toFilmSummary);
-}
-
-export async function getFilmBySlug(
-  slug: string
-): Promise<FilmDetail | null> {
-  const raw = await sanityFetch<RawFilmDetail | null>({
-    query: FILM_BY_SLUG_QUERY,
-    params: { slug },
-    tags: ["film", "review", "genre"],
-  });
-
-  if (!raw) {
-    return null;
+    return raw.map(toFilmSummary);
   }
+);
 
-  return {
-    ...toFilmSummary(raw),
-    reviews: raw.reviews.map(toReview),
-  };
-}
+export const getFilmBySlug = cache(
+  async (slug: string): Promise<FilmDetail | null> => {
+    const raw = await sanityFetch<RawFilmDetail | null>({
+      query: FILM_BY_SLUG_QUERY,
+      params: { slug },
+      tags: ["film", "review", "genre"],
+    });
+
+    if (!raw) {
+      return null;
+    }
+
+    return {
+      ...toFilmSummary(raw),
+      reviews: raw.reviews.map(toReview),
+    };
+  }
+);

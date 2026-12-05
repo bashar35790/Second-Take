@@ -22,14 +22,14 @@ export function FilmRow({ film }: FilmRowProps) {
       className="group flex items-center justify-between gap-3 rounded-sm border-b border-hairline py-3.5 transition-colors hover:bg-[#f2ede4]/40 focus-visible:bg-[#f2ede4]/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:gap-4 sm:py-4 md:py-5"
     >
       <div className="flex min-w-0 items-center gap-3 sm:gap-4 md:gap-5">
-        <div className="h-12 w-18 shrink-0 overflow-hidden rounded-xs bg-surface sm:h-14.5 sm:w-24">
+        <div className="h-12 w-18 shrink-0 overflow-hidden rounded-xs bg-surface sm:h-16 sm:w-[106px] md:h-[72px] md:w-[120px]">
           {thumbnailUrl ? (
             <Image
               src={thumbnailUrl}
               alt={thumbnailAlt}
               width={192}
               height={116}
-              sizes="(max-width: 639px) 76px, 96px"
+              sizes="(max-width: 639px) 72px, (max-width: 767px) 106px, 120px"
               className="h-full w-full object-cover"
             />
           ) : (
@@ -38,7 +38,7 @@ export function FilmRow({ film }: FilmRowProps) {
         </div>
 
         <div className="min-w-0">
-          <h3 className="font-serif text-[20px] leading-[1.15] text-primary transition-colors group-hover:text-accent sm:text-[22px] md:text-[24px]">
+          <h3 className="font-serif text-[20px] leading-[1.15] text-primary transition-colors group-hover:text-accent sm:text-[22px] md:text-[26px]">
             {film.title}
           </h3>
           <p className="mt-1 font-sans text-[13px] text-secondary">

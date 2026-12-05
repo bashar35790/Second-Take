@@ -37,7 +37,7 @@ export function FeaturedFilmBlock({ block }: FeaturedFilmBlockProps) {
               </p>
             ) : null}
 
-            <h1 className="mt-2.5 font-serif text-[36px] leading-[1.03] tracking-[-0.01em] text-primary sm:mt-3 sm:text-[48px] lg:text-[56px]">
+            <h1 className="mt-2.5 font-serif text-[36px] leading-[1.03] tracking-[-0.01em] text-primary sm:mt-3 sm:text-[48px] lg:text-[60px]">
               {film.title}
             </h1>
 

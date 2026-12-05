@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useId, useMemo, useState } from "react";
+import { useCallback, useId, useMemo } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 
 import { FilmRow } from "@/components/film/FilmRow";
@@ -44,13 +44,12 @@ export function FilmDiscoveryClient({
     () => filterOptions.genres.map((genre) => genre.slug),
     [filterOptions]
   );
-  const validYears = useMemo(
-    () => filterOptions.years.map((year) => year),
-    [filterOptions]
-  );
+  const validYears = useMemo(() => filterOptions.years, [filterOptions]);
 
-  const [filters, setFilters] = useState<DiscoveryFilters>(() =>
-    parseDiscoveryParams(searchParams, genreSlugs, validYears, defaultSort)
+  const filters = useMemo<DiscoveryFilters>(
+    () =>
+      parseDiscoveryParams(searchParams, genreSlugs, validYears, defaultSort),
+    [searchParams, genreSlugs, validYears, defaultSort]
   );
 
   const visibleFilms = useMemo(
@@ -61,8 +60,6 @@ export function FilmDiscoveryClient({
   const updateFilters = useCallback(
     (patch: Partial<DiscoveryFilters>) => {
       const nextFilters: DiscoveryFilters = { ...filters, ...patch };
-      setFilters(nextFilters);
-
       const params = new URLSearchParams(searchParams.toString());
 
       if (nextFilters.genre === "all") {
@@ -135,7 +132,7 @@ export function FilmDiscoveryClient({
           <div className="flex flex-col gap-5 sm:gap-6 md:flex-row md:items-end md:justify-between">
             <h2
               id={headingId}
-              className="font-serif text-[30px] leading-[1.1] tracking-[-0.01em] text-primary sm:text-[34px] md:text-[36px]"
+              className="font-serif text-[30px] leading-[1.1] tracking-[-0.01em] text-primary sm:text-[34px] md:text-[38px]"
             >
               {heading || "Discover films"}
             </h2>

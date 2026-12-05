@@ -1,7 +1,7 @@
 import Image from "next/image";
 
+import { BackToFilms } from "@/components/film/BackToFilms";
 import { Container } from "@/components/layout/Container";
-import { Button } from "@/components/ui/Button";
 import { formatFilmMeta } from "@/lib/utils";
 import { urlFor } from "@/sanity/image";
 import type { FilmSummary } from "@/types/cms";
@@ -22,16 +22,13 @@ export function FilmDetailHero({ film }: FilmDetailHeroProps) {
       className="pt-6 pb-8 sm:pt-8 sm:pb-10 md:pt-10 md:pb-14"
     >
       <Container>
-        <Button href="/" variant="secondary" size="sm">
-          <span aria-hidden="true">←</span>
-          Back to films
-        </Button>
+        <BackToFilms />
 
         <div className="mt-6 grid grid-cols-1 items-center gap-7 sm:mt-8 sm:gap-8 md:mt-10 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-5">
             <h1
               id="film-title"
-              className="font-serif text-[36px] leading-[1.03] tracking-[-0.01em] text-primary sm:text-[48px] lg:text-[56px]"
+              className="font-serif text-[36px] leading-[1.03] tracking-[-0.01em] text-primary sm:text-[48px] lg:text-[60px]"
             >
               {film.title}
             </h1>

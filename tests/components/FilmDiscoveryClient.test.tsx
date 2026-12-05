@@ -5,16 +5,51 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { FilmDiscoveryClient } from "@/components/film/FilmDiscoveryClient";
 import type { FilmSummary, Genre } from "@/types/cms";
 
-const { replaceMock, searchParamsRef } = vi.hoisted(() => ({
-  replaceMock: vi.fn(),
-  searchParamsRef: { value: new URLSearchParams() },
-}));
+const { replaceMock, searchParamsStore } = vi.hoisted(() => {
+  let value = new URLSearchParams();
+  const listeners = new Set<() => void>();
 
-vi.mock("next/navigation", () => ({
-  useRouter: () => ({ replace: replaceMock }),
-  usePathname: () => "/",
-  useSearchParams: () => searchParamsRef.value,
-}));
+  return {
+    replaceMock: vi.fn(),
+    searchParamsStore: {
+      get: () => value,
+      subscribe: (listener: () => void) => {
+        listeners.add(listener);
+        return () => {
+          listeners.delete(listener);
+        };
+      },
+      set: (query: string) => {
+        value = new URLSearchParams(query);
+        listeners.forEach((listener) => listener());
+      },
+      reset: () => {
+        value = new URLSearchParams();
+        listeners.forEach((listener) => listener());
+      },
+    },
+  };
+});
+
+vi.mock("next/navigation", async () => {
+  const { useSyncExternalStore } = await import("react");
+
+  return {
+    useRouter: () => ({
+      replace: (...args: [string, { scroll?: boolean }?]) => {
+        replaceMock(...args);
+        const [url] = args;
+        const queryIndex = url.indexOf("?");
+        searchParamsStore.set(
+          queryIndex === -1 ? "" : url.slice(queryIndex + 1)
+        );
+      },
+    }),
+    usePathname: () => "/",
+    useSearchParams: () =>
+      useSyncExternalStore(searchParamsStore.subscribe, searchParamsStore.get),
+  };
+});
 
 vi.mock("@/sanity/image", () => ({
   urlFor: vi.fn(),
@@ -83,7 +118,7 @@ function getFilmTitles(): string[] {
 
 beforeEach(() => {
   replaceMock.mockClear();
-  searchParamsRef.value = new URLSearchParams();
+  searchParamsStore.reset();
 });
 
 describe("FilmDiscoveryClient", () => {
@@ -177,7 +212,7 @@ describe("FilmDiscoveryClient", () => {
   });
 
   it("initializes filters from the URL search params", () => {
-    searchParamsRef.value = new URLSearchParams("genre=drama&year=2024");
+    searchParamsStore.set("genre=drama&year=2024");
 
     render(<FilmDiscoveryClient {...baseProps} />);
 
@@ -188,9 +223,7 @@ describe("FilmDiscoveryClient", () => {
   });
 
   it("falls back to defaults for invalid URL search params", () => {
-    searchParamsRef.value = new URLSearchParams(
-      "genre=horror&year=abc&sort=nope"
-    );
+    searchParamsStore.set("genre=horror&year=abc&sort=nope");
 
     render(<FilmDiscoveryClient {...baseProps} />);
 
