@@ -52,6 +52,7 @@ export function StarRating({
             key={starPosition}
             viewBox="0 0 24 24"
             aria-hidden="true"
+            focusable="false"
             className={`${iconSizeClass} shrink-0`}
           >
             {isHalf ? (

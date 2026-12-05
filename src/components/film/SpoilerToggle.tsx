@@ -32,7 +32,12 @@ export function SpoilerToggle({
         {isOpen ? "Hide spoilers" : "Show spoilers"}
       </Button>
 
-      <div id={panelId} role="region" aria-label="Spoiler content" hidden={!isOpen}>
+      <div
+        id={panelId}
+        role="region"
+        aria-label="Review spoiler content"
+        hidden={!isOpen}
+      >
         {isOpen ? (
           <div className="rounded-sm border border-hairline bg-canvas px-4 py-3 font-sans text-[15px] leading-[1.6] text-primary">
             {spoilerContent}

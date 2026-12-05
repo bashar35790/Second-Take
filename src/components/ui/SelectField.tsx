@@ -35,7 +35,7 @@ export function SelectField({
       <div className="relative">
         <select
           id={selectId}
-          className={`min-h-10 w-full appearance-none rounded-sm border border-hairline bg-surface py-2 pr-9 pl-3 font-sans text-sm text-primary transition-colors hover:border-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent cursor-pointer ${className}`.trim()}
+          className={`min-h-10 w-full cursor-pointer appearance-none rounded-sm border border-hairline bg-surface py-2 pr-9 pl-3 font-sans text-sm text-primary transition-colors hover:border-secondary focus-visible:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:opacity-60 ${className}`.trim()}
           {...selectProps}
         >
           {options.map((option) => (

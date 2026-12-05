@@ -19,7 +19,7 @@ export function FilmRow({ film }: FilmRowProps) {
   return (
     <Link
       href={`/films/${film.slug}`}
-      className="group flex items-center justify-between gap-3 border-b border-hairline py-3.5 transition-colors hover:bg-[#f2ede4]/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:gap-4 sm:py-4 md:py-5"
+      className="group flex items-center justify-between gap-3 rounded-sm border-b border-hairline py-3.5 transition-colors hover:bg-[#f2ede4]/40 focus-visible:bg-[#f2ede4]/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:gap-4 sm:py-4 md:py-5"
     >
       <div className="flex min-w-0 items-center gap-3 sm:gap-4 md:gap-5">
         <div className="h-12 w-18 shrink-0 overflow-hidden rounded-xs bg-surface sm:h-14.5 sm:w-24">
