@@ -129,19 +129,19 @@ export function FilmDiscoveryClient({
   const hasControls = showGenreFilter || showYearFilter || showSortControl;
 
   return (
-    <section aria-labelledby={headingId} className="pb-16 md:pb-24">
+    <section aria-labelledby={headingId} className="pb-14 sm:pb-16 md:pb-24">
       <Container>
-        <div className="border-t border-hairline pt-10 md:pt-12">
-          <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+        <div className="border-t border-hairline pt-8 sm:pt-10 md:pt-12">
+          <div className="flex flex-col gap-5 sm:gap-6 md:flex-row md:items-end md:justify-between">
             <h2
               id={headingId}
-              className="font-serif text-[32px] leading-[1.1] tracking-[-0.01em] text-primary md:text-[36px]"
+              className="font-serif text-[30px] leading-[1.1] tracking-[-0.01em] text-primary sm:text-[34px] md:text-[36px]"
             >
               {heading || "Discover films"}
             </h2>
 
             {hasControls ? (
-              <div className="grid grid-cols-1 gap-3 sm:min-w-105 sm:grid-cols-3 sm:gap-4">
+              <div className="grid w-full grid-cols-1 gap-3 sm:grid-cols-3 sm:gap-4 md:w-auto md:min-w-105">
                 {showGenreFilter ? (
                   <SelectField
                     label="Genre"
@@ -182,13 +182,13 @@ export function FilmDiscoveryClient({
           </div>
 
           {visibleFilms.length > 0 ? (
-            <div className="mt-8">
+            <div className="mt-6 sm:mt-8">
               {visibleFilms.map((film) => (
                 <FilmRow key={film._id} film={film} />
               ))}
             </div>
           ) : (
-            <div className="mt-8 flex flex-col items-center gap-4 border-y border-hairline py-12 text-center">
+            <div className="mt-6 flex flex-col items-center gap-4 border-y border-hairline px-4 py-10 text-center sm:mt-8 sm:py-12">
               <p className="font-sans text-sm text-secondary">
                 {films.length === 0
                   ? "No films available yet."

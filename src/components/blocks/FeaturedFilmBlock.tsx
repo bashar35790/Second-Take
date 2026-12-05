@@ -26,10 +26,10 @@ export function FeaturedFilmBlock({ block }: FeaturedFilmBlockProps) {
   return (
     <section
       aria-label={eyebrowLabel || "Editor's Pick"}
-      className="py-10 md:py-14"
+      className="py-8 sm:py-10 md:py-14"
     >
       <Container>
-        <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
+        <div className="grid grid-cols-1 items-center gap-7 sm:gap-8 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-5">
             {eyebrowLabel ? (
               <p className="font-sans text-[11px] font-medium uppercase tracking-[0.12em] text-accent">
@@ -37,11 +37,11 @@ export function FeaturedFilmBlock({ block }: FeaturedFilmBlockProps) {
               </p>
             ) : null}
 
-            <h1 className="mt-3 font-serif text-[44px] leading-[1.03] tracking-[-0.01em] text-primary sm:text-[52px] lg:text-[56px]">
+            <h1 className="mt-2.5 font-serif text-[36px] leading-[1.03] tracking-[-0.01em] text-primary sm:mt-3 sm:text-[48px] lg:text-[56px]">
               {film.title}
             </h1>
 
-            <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2">
+            <div className="mt-3.5 flex flex-wrap items-center gap-x-3 gap-y-2 sm:mt-4">
               <span className="font-sans text-[13px] text-secondary">
                 {formatFilmMeta(
                   film.releaseYear,
@@ -64,12 +64,17 @@ export function FeaturedFilmBlock({ block }: FeaturedFilmBlockProps) {
               )}
             </div>
 
-            <p className="mt-4 max-w-[44ch] font-sans text-[15px] leading-[1.6] text-primary">
+            <p className="mt-3.5 max-w-[44ch] font-sans text-[14.5px] leading-[1.6] text-primary sm:mt-4 sm:text-[15px]">
               {film.synopsis}
             </p>
 
-            <div className="mt-6">
-              <Button href={`/films/${film.slug}`} variant="primary" size="md">
+            <div className="mt-5 sm:mt-6">
+              <Button
+                href={`/films/${film.slug}`}
+                variant="primary"
+                size="md"
+                className="w-full sm:w-auto"
+              >
                 {ctaLabel || "Read reviews"}
               </Button>
             </div>
