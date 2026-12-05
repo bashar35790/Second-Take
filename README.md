@@ -4,6 +4,11 @@
 
 All page compositions and film/review content are stored in Sanity as structured schemas and reusable page-builder blocks, so non-technical editors can update copy, swap featured films, and add films/reviews without code changes.
 
+## Live preview
+
+- **Deployed site:** <https://second-take-kohl.vercel.app>
+- **Sanity Studio:** <https://second-take-kohl.vercel.app/studio>
+
 ---
 
 ## Tech stack
@@ -189,10 +194,16 @@ npm run build      # production build
 
 ## Deployment (Vercel)
 
-1. Import the repository in Vercel and set **Root Directory** to `fullStack`.
-2. Add `NEXT_PUBLIC_SANITY_PROJECT_ID`, `NEXT_PUBLIC_SANITY_DATASET`, and `SANITY_REVALIDATE_SECRET`.
+The production deployment is live at **<https://second-take-kohl.vercel.app>**.
+
+This repository is already linked to a Vercel project (`second-take`). The Next.js app lives at the repository root, so no Root Directory override is needed. Production deploys run with `npx vercel deploy --prod` (or automatically on push to `main`).
+
+To deploy a fresh copy:
+
+1. Import the repository in Vercel (the app is at the repository root).
+2. Add `NEXT_PUBLIC_SANITY_PROJECT_ID`, `NEXT_PUBLIC_SANITY_DATASET`, `NEXT_PUBLIC_SANITY_API_VERSION`, and `SANITY_REVALIDATE_SECRET` to the project's environment variables.
 3. Add the deployed origin to Sanity **CORS origins** (with credentials) so `/studio` works.
-4. Register a Sanity webhook to `https://<your-app>.vercel.app/api/revalidate` on create/update/delete, using the same secret.
+4. Register a Sanity webhook to `https://<your-app>.vercel.app/api/revalidate` on create/update/delete, filtered to `_type in ["page","film","review","genre","siteSettings"]`, using the same secret.
 
 ---
 
