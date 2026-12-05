@@ -27,7 +27,7 @@ export function SelectField({
     <div className={`flex flex-col gap-1.5 ${wrapperClassName}`.trim()}>
       <label
         htmlFor={selectId}
-        className="font-sans text-xs font-medium text-secondary"
+        className="font-sans text-[13px] font-medium text-secondary"
       >
         {label}
       </label>
@@ -35,7 +35,7 @@ export function SelectField({
       <div className="relative">
         <select
           id={selectId}
-          className={`min-h-10 w-full cursor-pointer appearance-none rounded-sm border border-hairline bg-surface py-2 pr-9 pl-3 font-sans text-sm text-primary transition-colors hover:border-secondary focus-visible:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:opacity-60 ${className}`.trim()}
+          className={`min-h-11.5 w-full cursor-pointer appearance-none rounded-[4px] border border-hairline bg-surface py-2 pr-9 pl-3.5 font-sans text-[15px] text-primary transition-colors hover:border-secondary focus-visible:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:opacity-60 ${className}`.trim()}
           {...selectProps}
         >
           {options.map((option) => (

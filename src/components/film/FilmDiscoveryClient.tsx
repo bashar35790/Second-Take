@@ -132,13 +132,13 @@ export function FilmDiscoveryClient({
           <div className="flex flex-col gap-5 sm:gap-6 md:flex-row md:items-end md:justify-between">
             <h2
               id={headingId}
-              className="font-serif text-[30px] leading-[1.1] tracking-[-0.01em] text-primary sm:text-[34px] md:text-[38px]"
+              className="font-serif text-[32px] leading-[1.1] tracking-[-0.01em] text-primary sm:text-[34px] md:text-[38px]"
             >
               {heading || "Discover films"}
             </h2>
 
             {hasControls ? (
-              <div className="grid w-full grid-cols-1 gap-3 sm:grid-cols-3 sm:gap-4 md:w-auto md:min-w-105">
+              <div className="grid w-full grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 md:w-auto md:min-w-105">
                 {showGenreFilter ? (
                   <SelectField
                     label="Genre"
@@ -166,6 +166,7 @@ export function FilmDiscoveryClient({
                     label="Sort"
                     options={sortOptions}
                     value={filters.sort}
+                    wrapperClassName="col-span-2 sm:col-span-1"
                     onChange={(event) => {
                       const value = event.target.value;
                       if (isSortOption(value)) {
@@ -179,7 +180,7 @@ export function FilmDiscoveryClient({
           </div>
 
           {visibleFilms.length > 0 ? (
-            <div className="mt-6 sm:mt-8">
+            <div className="mt-6 border-t border-hairline sm:mt-8">
               {visibleFilms.map((film) => (
                 <FilmRow key={film._id} film={film} />
               ))}

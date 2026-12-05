@@ -24,7 +24,8 @@ export function SpoilerToggle({
     <div className={`space-y-4 ${className}`.trim()}>
       <Button
         variant="secondary"
-        size="sm"
+        size="md"
+        className="w-full sm:h-10 sm:w-auto"
         aria-expanded={isOpen}
         aria-controls={panelId}
         onClick={() => setIsOpen((current) => !current)}

@@ -18,11 +18,11 @@ export async function generateMetadata({
   const film = await getFilmBySlug(slug);
 
   if (!film) {
-    return { title: "Film not found — Second Take" };
+    return { title: "Film not found - Second Take" };
   }
 
   return {
-    title: `${film.title} — Second Take`,
+    title: `${film.title} - Second Take`,
     description: film.synopsis,
   };
 }
@@ -30,17 +30,21 @@ export async function generateMetadata({
 function FilmDetailFallback() {
   return (
     <>
-      <section aria-hidden="true" className="pt-8 pb-10 md:pt-10 md:pb-14">
+      <section aria-hidden="true" className="pt-8 pb-10 md:pt-10 md:pb-16">
         <Container>
-          <div className="h-9 w-32 animate-pulse rounded bg-[#eae5dc]" />
+          <div className="h-11 w-32 animate-pulse rounded bg-[#eae5dc]" />
 
-          <div className="mt-8 grid grid-cols-1 items-center gap-8 md:mt-10 lg:grid-cols-12 lg:gap-12">
-            <div className="space-y-4 lg:col-span-5">
-              <div className="h-14 w-3/4 animate-pulse rounded bg-[#eae5dc]" />
-              <div className="h-4 w-48 animate-pulse rounded bg-[#eae5dc]" />
-              <div className="h-16 w-full animate-pulse rounded bg-[#eae5dc]" />
+          <div className="mt-8 flex flex-col gap-7 md:mt-10 md:gap-8 lg:grid lg:grid-cols-12 lg:items-start lg:gap-12">
+            <div className="contents lg:col-span-5 lg:block">
+              <div className="order-1 space-y-4">
+                <div className="h-10 w-3/4 animate-pulse rounded bg-[#eae5dc] sm:h-12" />
+                <div className="h-4 w-48 animate-pulse rounded bg-[#eae5dc]" />
+              </div>
+              <div className="order-3 lg:mt-4">
+                <div className="h-16 w-full animate-pulse rounded bg-[#eae5dc]" />
+              </div>
             </div>
-            <div className="aspect-1200/760 w-full animate-pulse rounded-xs bg-[#eae5dc] lg:col-span-7" />
+            <div className="order-2 aspect-16/10 w-full animate-pulse rounded-xs bg-[#eae5dc] lg:col-span-7" />
           </div>
         </Container>
       </section>

@@ -6,18 +6,24 @@ import { getPageBySlug } from "@/sanity/queries";
 
 function HomeFallback() {
   return (
-    <Container className="py-12 md:py-16">
-      <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
-        <div className="space-y-4 lg:col-span-5">
-          <div className="h-3 w-24 animate-pulse rounded bg-[#eae5dc]" />
-          <div className="h-14 w-3/4 animate-pulse rounded bg-[#eae5dc]" />
-          <div className="h-4 w-48 animate-pulse rounded bg-[#eae5dc]" />
-          <div className="h-16 w-full animate-pulse rounded bg-[#eae5dc]" />
-          <div className="h-10 w-32 animate-pulse rounded bg-[#eae5dc]" />
+    <section aria-hidden="true" className="pt-10 pb-8 md:pt-16 md:pb-12">
+      <Container>
+        <div className="flex flex-col gap-7 md:gap-8 lg:grid lg:grid-cols-12 lg:items-center lg:gap-12">
+          <div className="contents lg:col-span-5 lg:block">
+            <div className="order-1 space-y-4">
+              <div className="h-3 w-24 animate-pulse rounded bg-[#eae5dc]" />
+              <div className="h-10 w-3/4 animate-pulse rounded bg-[#eae5dc] sm:h-12" />
+              <div className="h-4 w-48 animate-pulse rounded bg-[#eae5dc]" />
+            </div>
+            <div className="order-3 space-y-5 lg:mt-4">
+              <div className="h-16 w-full animate-pulse rounded bg-[#eae5dc]" />
+              <div className="h-12 w-full animate-pulse rounded bg-[#eae5dc] sm:w-36" />
+            </div>
+          </div>
+          <div className="order-2 aspect-16/10 w-full animate-pulse rounded-xs bg-[#eae5dc] lg:col-span-7" />
         </div>
-        <div className="aspect-1200/760 w-full animate-pulse rounded-xs bg-[#eae5dc] lg:col-span-7" />
-      </div>
-    </Container>
+      </Container>
+    </section>
   );
 }
 

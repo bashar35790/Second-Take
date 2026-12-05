@@ -13,16 +13,16 @@ All page compositions and film/review content are stored in Sanity as structured
 
 ## Tech stack
 
-| Layer | Choice |
-| :--- | :--- |
-| Framework | Next.js 16 (App Router, React Server Components) |
-| UI | React 19 + TypeScript (strict) |
+| Layer        | Choice                                                                |
+| :----------- | :-------------------------------------------------------------------- |
+| Framework    | Next.js 16 (App Router, React Server Components)                      |
+| UI           | React 19 + TypeScript (strict)                                        |
 | Headless CMS | Sanity v3 (`sanity`, `next-sanity`) with embedded Studio at `/studio` |
-| Styling | Tailwind CSS v4 + CSS design tokens |
-| Fonts | `next/font/google` — Instrument Serif (display) + Geist (UI/body) |
-| Validation | Zod |
-| Testing | Vitest + React Testing Library |
-| Deployment | Vercel + Sanity Cloud |
+| Styling      | Tailwind CSS v4 + CSS design tokens                                   |
+| Fonts        | `next/font/google` - Instrument Serif (display) + Geist (UI/body)     |
+| Validation   | Zod                                                                   |
+| Testing      | Vitest + React Testing Library                                        |
+| Deployment   | Vercel + Sanity Cloud                                                 |
 
 ---
 
@@ -59,13 +59,13 @@ Then open:
 
 `.env.example` is kept in sync with every variable the app and scripts read:
 
-| Variable | Required | Scope | Purpose |
-| :--- | :--- | :--- | :--- |
-| `NEXT_PUBLIC_SANITY_PROJECT_ID` | Yes | Public | Sanity project ID (pre-filled). |
-| `NEXT_PUBLIC_SANITY_DATASET` | Yes | Public | Dataset name (`production`, pre-filled). |
-| `NEXT_PUBLIC_SANITY_API_VERSION` | Yes | Public | GROQ API version date (`2026-01-01`). |
-| `SANITY_API_WRITE_TOKEN` | Seed only | **Server-only** | Editor token used by `npm run seed`. Leave blank for read-only review. |
-| `SANITY_REVALIDATE_SECRET` | Production only | **Server-only** | Verifies the `/api/revalidate` webhook for on-demand cache revalidation. |
+| Variable                         | Required        | Scope           | Purpose                                                                  |
+| :------------------------------- | :-------------- | :-------------- | :----------------------------------------------------------------------- |
+| `NEXT_PUBLIC_SANITY_PROJECT_ID`  | Yes             | Public          | Sanity project ID (pre-filled).                                          |
+| `NEXT_PUBLIC_SANITY_DATASET`     | Yes             | Public          | Dataset name (`production`, pre-filled).                                 |
+| `NEXT_PUBLIC_SANITY_API_VERSION` | Yes             | Public          | GROQ API version date (`2026-01-01`).                                    |
+| `SANITY_API_WRITE_TOKEN`         | Seed only       | **Server-only** | Editor token used by `npm run seed`. Leave blank for read-only review.   |
+| `SANITY_REVALIDATE_SECRET`       | Production only | **Server-only** | Verifies the `/api/revalidate` webhook for on-demand cache revalidation. |
 
 Never commit `.env.local` or any write tokens. `.gitignore` excludes all `.env*` files except `.env.example`.
 
@@ -75,15 +75,15 @@ Never commit `.env.local` or any write tokens. `.gitignore` excludes all `.env*`
 
 Run from `second-take/`:
 
-| Command | Description |
-| :--- | :--- |
-| `npm run dev` | Start the Next.js dev server at <http://localhost:3000>. |
-| `npm run build` | Production build. |
-| `npm start` | Serve the production build. |
-| `npm run lint` | Run ESLint. |
-| `npm test` | Run the Vitest unit + component test suites once. |
-| `npm run test:watch` | Run Vitest in watch mode. |
-| `npm run seed` | Idempotently seed sample genres, films, reviews, site settings, and the home page (requires `SANITY_API_WRITE_TOKEN`). |
+| Command              | Description                                                                                                            |
+| :------------------- | :--------------------------------------------------------------------------------------------------------------------- |
+| `npm run dev`        | Start the Next.js dev server at <http://localhost:3000>.                                                               |
+| `npm run build`      | Production build.                                                                                                      |
+| `npm start`          | Serve the production build.                                                                                            |
+| `npm run lint`       | Run ESLint.                                                                                                            |
+| `npm test`           | Run the Vitest unit + component test suites once.                                                                      |
+| `npm run test:watch` | Run Vitest in watch mode.                                                                                              |
+| `npm run seed`       | Idempotently seed sample genres, films, reviews, site settings, and the home page (requires `SANITY_API_WRITE_TOKEN`). |
 
 ---
 
@@ -91,16 +91,16 @@ Run from `second-take/`:
 
 **Document schemas** (`src/sanity/schemas/documents/`):
 
-- `siteSettings` — global brand title, navigation items, default description.
-- `page` — modular page document with an ordered `blocks` array.
-- `film` — title, slug, release year, genre reference, runtime, synopsis, still image.
-- `review` — film reference, reviewer name, headline, optional `Story`/`Performances`/`Visuals` ratings, optional overall override, body, optional spoiler content, publish date.
-- `genre` — taxonomy document.
+- `siteSettings` - global brand title, navigation items, default description.
+- `page` - modular page document with an ordered `blocks` array.
+- `film` - title, slug, release year, genre reference, runtime, synopsis, still image.
+- `review` - film reference, reviewer name, headline, optional `Story`/`Performances`/`Visuals` ratings, optional overall override, body, optional spoiler content, publish date.
+- `genre` - taxonomy document.
 
 **Reusable page blocks** (`src/sanity/schemas/blocks/`):
 
-- `featuredFilmBlock` — the Editor's Pick hero (eyebrow label, featured film reference, CTA label).
-- `filmDiscoveryBlock` — the Discover films section (heading, filter/sort toggles, default sort).
+- `featuredFilmBlock` - the Editor's Pick hero (eyebrow label, featured film reference, CTA label).
+- `filmDiscoveryBlock` - the Discover films section (heading, filter/sort toggles, default sort).
 
 `PageBuilder` (`src/components/blocks/PageBuilder.tsx`) renders any page by switching on each block's `_type`, so editors control section order and presence from the CMS rather than hardcoded JSX.
 
@@ -110,8 +110,8 @@ Run from `second-take/`:
 
 You have two options:
 
-1. **Use the deployed Studio** — the reviewer is invited as a member of the Sanity project, so `/studio` on the deployed URL works out of the box.
-2. **Use your own Sanity project** — create a project/dataset, put its IDs in `.env.local`, add an Editor write token, and run `npm run seed` to populate sample content. Add `http://localhost:3000` as a CORS origin (with credentials) in Sanity Manage.
+1. **Use the deployed Studio** - the reviewer is invited as a member of the Sanity project, so `/studio` on the deployed URL works out of the box.
+2. **Use your own Sanity project** - create a project/dataset, put its IDs in `.env.local`, add an Editor write token, and run `npm run seed` to populate sample content. Add `http://localhost:3000` as a CORS origin (with credentials) in Sanity Manage.
 
 > **Important:** edits in Studio must be **Published** (not left as drafts) to appear on the site.
 
@@ -129,7 +129,7 @@ fullStack/
 ├── src/
 │   ├── app/
 │   │   ├── (site)/                 # Public site shell (Header + main)
-│   │   │   ├── page.tsx            # Home — renders CMS "home" page blocks
+│   │   │   ├── page.tsx            # Home - renders CMS "home" page blocks
 │   │   │   ├── films/page.tsx      # Films directory
 │   │   │   ├── films/[slug]/       # Film detail + reviews (+ not-found)
 │   │   │   ├── loading.tsx         # Editorial skeleton loading UI
@@ -156,13 +156,13 @@ fullStack/
 
 ## Routes
 
-| Route | Description |
-| :--- | :--- |
-| `/` | Home — Editor's Pick hero + Discover films (CMS blocks). |
-| `/films` | Films directory with the same filter/sort discovery UI. |
-| `/films/[slug]` | Film detail header + reviews card; unknown slugs render a custom 404. |
-| `/studio` | Embedded Sanity Studio. |
-| `/api/revalidate` | Sanity webhook handler for on-demand revalidation. |
+| Route             | Description                                                           |
+| :---------------- | :-------------------------------------------------------------------- |
+| `/`               | Home - Editor's Pick hero + Discover films (CMS blocks).              |
+| `/films`          | Films directory with the same filter/sort discovery UI.               |
+| `/films/[slug]`   | Film detail header + reviews card; unknown slugs render a custom 404. |
+| `/studio`         | Embedded Sanity Studio.                                               |
+| `/api/revalidate` | Sanity webhook handler for on-demand revalidation.                    |
 
 Discovery filters (`genre`, `year`, `sort`) are synced to the URL search params so filtered views survive reloads and can be shared.
 
@@ -172,11 +172,11 @@ Discovery filters (`genre`, `year`, `sort`) are synced to the URL search params 
 
 The seed script creates deterministic documents (safe to re-run) covering every UI state:
 
-- **The Quiet Harbor** (2026 · Drama) — featured Editor's Pick, one review with half-star `Story` rating and spoiler content.
-- **One Stop Away** (2025 · Comedy) — rated film.
-- **When Morning Comes** (2024 · Drama) — **no scored reviews → "Unrated"**.
-- **Salt & Static** (2023 · Thriller) — **two reviews** to exercise multi-review layout and averaging.
-- **The Long Orbit** (2022 · Sci-Fi) and **A Minor Key** (2021 · Drama) — additional genre/year variety.
+- **The Quiet Harbor** (2026 · Drama) - featured Editor's Pick, one review with half-star `Story` rating and spoiler content.
+- **One Stop Away** (2025 · Comedy) - rated film.
+- **When Morning Comes** (2024 · Drama) - **no scored reviews → "Unrated"**.
+- **Salt & Static** (2023 · Thriller) - **two reviews** to exercise multi-review layout and averaging.
+- **The Long Orbit** (2022 · Sci-Fi) and **A Minor Key** (2021 · Drama) - additional genre/year variety.
 
 ---
 

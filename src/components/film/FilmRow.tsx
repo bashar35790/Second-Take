@@ -12,42 +12,40 @@ interface FilmRowProps {
 
 export function FilmRow({ film }: FilmRowProps) {
   const thumbnailUrl = film.stillImage
-    ? urlFor(film.stillImage).width(192).height(116).fit("crop").url()
+    ? urlFor(film.stillImage).width(320).height(200).fit("crop").url()
     : null;
   const thumbnailAlt = film.stillImage?.alt || `${film.title} film still`;
 
   return (
     <Link
       href={`/films/${film.slug}`}
-      className="group flex items-center justify-between gap-3 rounded-sm border-b border-hairline py-3.5 transition-colors hover:bg-[#f2ede4]/40 focus-visible:bg-[#f2ede4]/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:gap-4 sm:py-4 md:py-5"
+      className="group grid grid-cols-[auto_1fr_auto] items-center gap-3 rounded-sm border-b border-hairline py-4 transition-colors hover:bg-[#f2ede4]/40 focus-visible:bg-[#f2ede4]/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:gap-4 md:gap-5 md:py-3"
     >
-      <div className="flex min-w-0 items-center gap-3 sm:gap-4 md:gap-5">
-        <div className="h-12 w-18 shrink-0 overflow-hidden rounded-xs bg-surface sm:h-16 sm:w-26.5 md:h-18 md:w-30">
-          {thumbnailUrl ? (
-            <Image
-              src={thumbnailUrl}
-              alt={thumbnailAlt}
-              width={192}
-              height={116}
-              sizes="(max-width: 639px) 72px, (max-width: 767px) 106px, 120px"
-              className="h-full w-full object-cover"
-            />
-          ) : (
-            <div className="h-full w-full border border-hairline bg-surface" />
-          )}
-        </div>
-
-        <div className="min-w-0">
-          <h3 className="font-serif text-[20px] leading-[1.15] text-primary transition-colors group-hover:text-accent sm:text-[22px] md:text-[26px]">
-            {film.title}
-          </h3>
-          <p className="mt-1 font-sans text-[14px] text-secondary">
-            {formatFilmMeta(film.releaseYear, film.genre.name)}
-          </p>
-        </div>
+      <div className="h-12 w-19.25 shrink-0 overflow-hidden rounded-xs bg-surface sm:h-14 sm:w-24 md:h-15 md:w-24">
+        {thumbnailUrl ? (
+          <Image
+            src={thumbnailUrl}
+            alt={thumbnailAlt}
+            width={320}
+            height={200}
+            sizes="(max-width: 639px) 77px, 96px"
+            className="h-full w-full object-cover"
+          />
+        ) : (
+          <div className="h-full w-full border border-hairline bg-surface" />
+        )}
       </div>
 
-      <div className="shrink-0 self-center">
+      <div className="min-w-0">
+        <h3 className="font-serif text-[22px] leading-[1.15] text-primary transition-colors group-hover:text-accent sm:text-[24px] md:text-[26px]">
+          {film.title}
+        </h3>
+        <p className="mt-1 font-sans text-[14px] text-secondary md:text-[15px]">
+          {formatFilmMeta(film.releaseYear, film.genre.name)}
+        </p>
+      </div>
+
+      <div className="shrink-0 justify-self-end self-center">
         {film.averageRating !== null ? (
           <StarRating rating={film.averageRating} size="md" />
         ) : (

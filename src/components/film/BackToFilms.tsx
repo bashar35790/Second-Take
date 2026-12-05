@@ -47,7 +47,11 @@ export function BackToFilms({ fallbackHref = "/films" }: BackToFilmsProps) {
     <Link
       href={fallbackHref}
       onClick={handleClick}
-      className={getButtonClasses({ variant: "secondary", size: "sm" })}
+      className={getButtonClasses({
+        variant: "secondary",
+        size: "md",
+        className: "sm:h-10",
+      })}
     >
       <span aria-hidden="true">←</span>
       Back to films

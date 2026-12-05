@@ -23,10 +23,10 @@ export function Header({ settings }: HeaderProps) {
   return (
     <header className="w-full border-b border-hairline">
       <Container>
-        <div className="flex h-14 items-center justify-between gap-4 sm:h-16 md:h-18">
+        <div className="flex h-15 items-center justify-between gap-4 sm:h-16 md:h-20">
           <Link
             href="/"
-            className="rounded-sm font-serif text-[24px] leading-none tracking-[-0.01em] whitespace-nowrap text-primary transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent sm:text-[26px] md:text-[28px]"
+            className="rounded-sm font-serif text-[26px] leading-none tracking-[-0.01em] whitespace-nowrap text-primary transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent md:text-[30px]"
           >
             {siteTitle}
           </Link>
@@ -37,7 +37,7 @@ export function Header({ settings }: HeaderProps) {
                 <li key={`${item.href}-${item.label}`}>
                   <Link
                     href={item.href}
-                    className="rounded-sm font-sans text-sm font-normal whitespace-nowrap text-primary transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+                    className="rounded-sm font-sans text-[15px] font-normal whitespace-nowrap text-primary transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
                   >
                     {item.label}
                   </Link>

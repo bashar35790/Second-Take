@@ -6,7 +6,7 @@ import type {
 } from "react";
 
 type ButtonVariant = "primary" | "secondary";
-type ButtonSize = "sm" | "md";
+type ButtonSize = "sm" | "md" | "lg";
 
 interface BaseButtonStyleProps {
   variant?: ButtonVariant;
@@ -35,8 +35,9 @@ const VARIANT_CLASSES: Record<ButtonVariant, string> = {
 };
 
 const SIZE_CLASSES: Record<ButtonSize, string> = {
-  sm: "h-9 px-3.5 text-[13px]",
-  md: "h-10 px-5 text-sm",
+  sm: "h-10 px-4 text-[13px]",
+  md: "h-11 px-5 text-sm",
+  lg: "h-12 px-6 text-[15px]",
 };
 
 const BASE_CLASSES =
