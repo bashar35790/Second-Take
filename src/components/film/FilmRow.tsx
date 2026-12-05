@@ -22,7 +22,7 @@ export function FilmRow({ film }: FilmRowProps) {
       className="group flex items-center justify-between gap-3 rounded-sm border-b border-hairline py-3.5 transition-colors hover:bg-[#f2ede4]/40 focus-visible:bg-[#f2ede4]/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:gap-4 sm:py-4 md:py-5"
     >
       <div className="flex min-w-0 items-center gap-3 sm:gap-4 md:gap-5">
-        <div className="h-12 w-18 shrink-0 overflow-hidden rounded-xs bg-surface sm:h-16 sm:w-[106px] md:h-[72px] md:w-[120px]">
+        <div className="h-12 w-18 shrink-0 overflow-hidden rounded-xs bg-surface sm:h-16 sm:w-26.5 md:h-18 md:w-30">
           {thumbnailUrl ? (
             <Image
               src={thumbnailUrl}
@@ -41,7 +41,7 @@ export function FilmRow({ film }: FilmRowProps) {
           <h3 className="font-serif text-[20px] leading-[1.15] text-primary transition-colors group-hover:text-accent sm:text-[22px] md:text-[26px]">
             {film.title}
           </h3>
-          <p className="mt-1 font-sans text-[13px] text-secondary">
+          <p className="mt-1 font-sans text-[14px] text-secondary">
             {formatFilmMeta(film.releaseYear, film.genre.name)}
           </p>
         </div>
@@ -49,7 +49,7 @@ export function FilmRow({ film }: FilmRowProps) {
 
       <div className="shrink-0 self-center">
         {film.averageRating !== null ? (
-          <StarRating rating={film.averageRating} size="sm" />
+          <StarRating rating={film.averageRating} size="md" />
         ) : (
           <span className="font-sans text-[13px] text-secondary">Unrated</span>
         )}

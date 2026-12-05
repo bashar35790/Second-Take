@@ -8,7 +8,7 @@ interface ContainerProps {
 export function Container({ children, className = "" }: ContainerProps) {
   return (
     <div
-      className={`mx-auto w-full max-w-[1160px] px-5 md:px-10 ${className}`.trim()}
+      className={`mx-auto w-full max-w-290 px-5 md:px-10 ${className}`.trim()}
     >
       {children}
     </div>

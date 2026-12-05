@@ -23,7 +23,7 @@ export function Header({ settings }: HeaderProps) {
   return (
     <header className="w-full border-b border-hairline">
       <Container>
-        <div className="flex h-14 items-center justify-between gap-4 sm:h-16 md:h-[72px]">
+        <div className="flex h-14 items-center justify-between gap-4 sm:h-16 md:h-18">
           <Link
             href="/"
             className="rounded-sm font-serif text-[24px] leading-none tracking-[-0.01em] whitespace-nowrap text-primary transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent sm:text-[26px] md:text-[28px]"

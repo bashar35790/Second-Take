@@ -13,7 +13,7 @@ export function ReviewItem({ review }: ReviewItemProps) {
     { label: "Visuals", value: review.visualsRating },
   ].filter(
     (rating): rating is { label: string; value: number } =>
-      typeof rating.value === "number"
+      typeof rating.value === "number",
   );
 
   const spoilerContent =

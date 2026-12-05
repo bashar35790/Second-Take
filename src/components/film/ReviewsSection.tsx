@@ -30,7 +30,7 @@ export function ReviewsSection({ film }: ReviewsSectionProps) {
               {film.averageRating !== null ? (
                 <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 md:block">
                   <StarRating rating={film.averageRating} size="md" />
-                  <p className="font-sans text-[13px] text-secondary md:mt-3">
+                  <p className="font-sans text-[14px] text-secondary md:mt-3">
                     {formatReviewCountLabel(film.scoredReviewCount)}
                   </p>
                 </div>

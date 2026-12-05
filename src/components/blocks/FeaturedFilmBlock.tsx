@@ -32,33 +32,30 @@ export function FeaturedFilmBlock({ block }: FeaturedFilmBlockProps) {
         <div className="grid grid-cols-1 items-center gap-7 sm:gap-8 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-5">
             {eyebrowLabel ? (
-              <p className="font-sans text-[11px] font-medium uppercase tracking-[0.12em] text-accent">
+              <p className="font-sans text-[13px] font-medium uppercase tracking-[0.12em] text-accent">
                 {eyebrowLabel}
               </p>
             ) : null}
 
-            <h1 className="mt-2.5 font-serif text-[36px] leading-[1.03] tracking-[-0.01em] text-primary sm:mt-3 sm:text-[48px] lg:text-[60px]">
+            <h1 className="mt-2.5 font-serif text-[36px] leading-[1.03] tracking-[-0.01em] text-primary sm:mt-3 sm:text-[48px] lg:text-[64px] max-w-51.5">
               {film.title}
             </h1>
 
             <div className="mt-3.5 flex flex-wrap items-center gap-x-3 gap-y-2 sm:mt-4">
-              <span className="font-sans text-[13px] text-secondary">
+              <span className="font-sans text-[14px] text-secondary">
                 {formatFilmMeta(
                   film.releaseYear,
                   film.genre.name,
-                  film.runtimeMinutes
+                  film.runtimeMinutes,
                 )}
               </span>
 
-              <span
-                aria-hidden="true"
-                className="h-3.5 w-px bg-hairline"
-              />
+              <span aria-hidden="true" className="h-3.5 w-px bg-hairline" />
 
               {film.averageRating !== null ? (
-                <StarRating rating={film.averageRating} size="sm" />
+                <StarRating rating={film.averageRating} size="md" />
               ) : (
-                <span className="font-sans text-[13px] text-secondary">
+                <span className="font-sans text-[14px] text-secondary">
                   Unrated
                 </span>
               )}

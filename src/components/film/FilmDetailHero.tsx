@@ -28,16 +28,16 @@ export function FilmDetailHero({ film }: FilmDetailHeroProps) {
           <div className="lg:col-span-5">
             <h1
               id="film-title"
-              className="font-serif text-[36px] leading-[1.03] tracking-[-0.01em] text-primary sm:text-[48px] lg:text-[60px]"
+              className="font-serif text-[36px] leading-[1.03] tracking-[-0.01em] text-primary sm:text-[48px] lg:text-[64px] max-w-51.5"
             >
               {film.title}
             </h1>
 
-            <p className="mt-3 font-sans text-[13px] text-secondary sm:mt-4">
+            <p className="mt-3 font-sans text-[14px] text-secondary sm:mt-4">
               {formatFilmMeta(
                 film.releaseYear,
                 film.genre.name,
-                film.runtimeMinutes
+                film.runtimeMinutes,
               )}
             </p>
 
