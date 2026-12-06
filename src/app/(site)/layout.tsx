@@ -1,6 +1,7 @@
 import { Suspense, type ReactNode } from "react";
 
 import { Header } from "@/components/layout/Header";
+import { SmoothScroll } from "@/components/motion/SmoothScroll";
 import { getSiteSettings } from "@/sanity/queries";
 
 async function SiteHeader() {
@@ -10,11 +11,13 @@ async function SiteHeader() {
 
 export default function SiteLayout({ children }: { children: ReactNode }) {
   return (
-    <div className="flex min-h-screen flex-col">
-      <Suspense fallback={<Header />}>
-        <SiteHeader />
-      </Suspense>
-      <main className="flex-1">{children}</main>
-    </div>
+    <SmoothScroll>
+      <div className="flex min-h-screen flex-col">
+        <Suspense fallback={<Header />}>
+          <SiteHeader />
+        </Suspense>
+        <main className="flex-1">{children}</main>
+      </div>
+    </SmoothScroll>
   );
 }

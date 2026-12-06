@@ -37,7 +37,7 @@ export function FilmRow({ film }: FilmRowProps) {
       </div>
 
       <div className="min-w-0">
-        <h3 className="font-serif text-[22px] leading-[1.15] text-primary transition-colors group-hover:text-accent sm:text-[24px] md:text-[26px]">
+        <h3 className="font-serif text-[22px] leading-[1.15] text-primary transition-[color,transform] duration-300 ease-out group-hover:translate-x-1 group-hover:text-accent motion-reduce:group-hover:translate-x-0 sm:text-[24px] md:text-[26px]">
           {film.title}
         </h3>
         <p className="mt-1 font-sans text-[14px] text-secondary md:text-[15px]">

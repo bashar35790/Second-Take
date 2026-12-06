@@ -5,6 +5,8 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 
 import { FilmRow } from "@/components/film/FilmRow";
 import { Container } from "@/components/layout/Container";
+import { Reveal } from "@/components/motion/Reveal";
+import { TextReveal } from "@/components/motion/TextReveal";
 import { Button } from "@/components/ui/Button";
 import { SelectField, type SelectOption } from "@/components/ui/SelectField";
 import {
@@ -126,63 +128,78 @@ export function FilmDiscoveryClient({
   const hasControls = showGenreFilter || showYearFilter || showSortControl;
 
   return (
-    <section aria-labelledby={headingId} className="pb-14 sm:pb-16 md:pb-24">
+    <section
+      id="discover"
+      aria-labelledby={headingId}
+      className="scroll-mt-4 pb-14 sm:pb-16 md:pb-24"
+    >
       <Container>
         <div className="border-t border-hairline pt-8 sm:pt-10 md:pt-12">
           <div className="flex flex-col gap-5 sm:gap-6 md:flex-row md:items-end md:justify-between">
-            <h2
+            <TextReveal
+              as="h2"
               id={headingId}
+              text={heading || "Discover films"}
+              mode="inView"
               className="font-serif text-[32px] leading-[1.1] tracking-[-0.01em] text-primary sm:text-[34px] md:text-[38px]"
-            >
-              {heading || "Discover films"}
-            </h2>
+            />
 
             {hasControls ? (
-              <div className="grid w-full grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 md:w-auto md:min-w-105">
-                {showGenreFilter ? (
-                  <SelectField
-                    label="Genre"
-                    options={genreOptions}
-                    value={filters.genre}
-                    onChange={(event) =>
-                      updateFilters({ genre: event.target.value })
-                    }
-                  />
-                ) : null}
-
-                {showYearFilter ? (
-                  <SelectField
-                    label="Release year"
-                    options={yearOptions}
-                    value={filters.year}
-                    onChange={(event) =>
-                      updateFilters({ year: event.target.value })
-                    }
-                  />
-                ) : null}
-
-                {showSortControl ? (
-                  <SelectField
-                    label="Sort"
-                    options={sortOptions}
-                    value={filters.sort}
-                    wrapperClassName="col-span-2 sm:col-span-1"
-                    onChange={(event) => {
-                      const value = event.target.value;
-                      if (isSortOption(value)) {
-                        updateFilters({ sort: value });
+              <Reveal mode="inView" delay={0.08} y={10} duration={0.6}>
+                <div className="grid w-full grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 md:w-auto md:min-w-105">
+                  {showGenreFilter ? (
+                    <SelectField
+                      label="Genre"
+                      options={genreOptions}
+                      value={filters.genre}
+                      onChange={(event) =>
+                        updateFilters({ genre: event.target.value })
                       }
-                    }}
-                  />
-                ) : null}
-              </div>
+                    />
+                  ) : null}
+
+                  {showYearFilter ? (
+                    <SelectField
+                      label="Release year"
+                      options={yearOptions}
+                      value={filters.year}
+                      onChange={(event) =>
+                        updateFilters({ year: event.target.value })
+                      }
+                    />
+                  ) : null}
+
+                  {showSortControl ? (
+                    <SelectField
+                      label="Sort"
+                      options={sortOptions}
+                      value={filters.sort}
+                      wrapperClassName="col-span-2 sm:col-span-1"
+                      onChange={(event) => {
+                        const value = event.target.value;
+                        if (isSortOption(value)) {
+                          updateFilters({ sort: value });
+                        }
+                      }}
+                    />
+                  ) : null}
+                </div>
+              </Reveal>
             ) : null}
           </div>
 
           {visibleFilms.length > 0 ? (
             <div className="mt-6 border-t border-hairline sm:mt-8">
-              {visibleFilms.map((film) => (
-                <FilmRow key={film._id} film={film} />
+              {visibleFilms.map((film, index) => (
+                <Reveal
+                  key={film._id}
+                  mode="inView"
+                  delay={Math.min(index * 0.05, 0.25)}
+                  y={10}
+                  duration={0.55}
+                >
+                  <FilmRow film={film} />
+                </Reveal>
               ))}
             </div>
           ) : (

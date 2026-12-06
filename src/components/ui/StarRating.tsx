@@ -38,14 +38,7 @@ export function StarRating({
         const starPosition = index + 1;
         const isFull = normalized >= starPosition;
         const isHalf = !isFull && normalized >= starPosition - 0.5;
-        const gradientId = `${baseId}-half-${index}`;
-
-        let fillValue = "var(--star-empty, #E2DACD)";
-        if (isFull) {
-          fillValue = "var(--accent-primary, #A33C32)";
-        } else if (isHalf) {
-          fillValue = `url(#${gradientId})`;
-        }
+        const clipId = `${baseId}-half-${index}`;
 
         return (
           <svg
@@ -55,15 +48,33 @@ export function StarRating({
             focusable="false"
             className={`${iconSizeClass} shrink-0`}
           >
-            {isHalf ? (
-              <defs>
-                <linearGradient id={gradientId} x1="0%" y1="0%" x2="100%" y2="0%">
-                  <stop offset="50%" stopColor="var(--accent-primary, #A33C32)" />
-                  <stop offset="50%" stopColor="var(--star-empty, #E2DACD)" />
-                </linearGradient>
-              </defs>
-            ) : null}
-            <path d={STAR_PATH} fill={fillValue} />
+            {isFull ? (
+              <path d={STAR_PATH} fill="var(--accent-primary, #A33C32)" />
+            ) : (
+              <>
+                <path
+                  d={STAR_PATH}
+                  fill="var(--star-empty, #E2DACD)"
+                  stroke="var(--border-hairline, #C9BEB0)"
+                  strokeWidth={1.5}
+                  strokeLinejoin="round"
+                />
+                {isHalf ? (
+                  <>
+                    <defs>
+                      <clipPath id={clipId}>
+                        <rect x="0" y="0" width="12" height="24" />
+                      </clipPath>
+                    </defs>
+                    <path
+                      d={STAR_PATH}
+                      fill="var(--accent-primary, #A33C32)"
+                      clipPath={`url(#${clipId})`}
+                    />
+                  </>
+                ) : null}
+              </>
+            )}
           </svg>
         );
       })}
